@@ -30,7 +30,9 @@ tags:
 > Skill author: Koutian Wu (ktwu01@gmail.com)
 > Skill version: 0.1.0-scaffold
 
-**What RegCM does:** Regional climate model that can run hydrostatic or non-hydrostatic compressible dynamics on a Lambert / Mercator / Polar / Rotated Mercator projection. Drives ocean and lake models, includes coupled chemistry (RegCM-Chem), supports CORDEX downscaling protocols. Widely used in developing countries through ICTP training programs.
+**What RegCM does:** Regional climate model. Hydrostatic (RegCM4 and earlier) or hydrostatic + non-hydrostatic compressible (RegCM5 onward) dynamics on Lambert, Mercator, Polar, or Rotated Pole projections (note: rotated *pole*, the standard for CORDEX, not rotated Mercator). Drives ocean and lake models, includes coupled chemistry (RegCM-Chem), supports CORDEX downscaling protocols. Widely used in developing countries through ICTP training programs.
+
+**Version note:** if your cloned version provides a non-hydrostatic core, you are on RegCM5; if only hydrostatic, RegCM4. Several details below differ between the two versions.
 
 **Who this skill is for:** Researchers downscaling a global model to a regional domain, running CORDEX experiments, doing regional climate change projections, or building a new regional configuration.
 
@@ -91,7 +93,7 @@ RegCM/
 
 1. **Autotools is the only build path.** `./bootstrap.sh && ./configure && make`. CMake is not used.
 2. **`README.namelist` (under `Doc/`) is your primary reference for `regcm.in`.** Read it before writing your namelist.
-3. **Preprocessor is a separate executable chain.** You generate `DOMAIN.nc`, `SST.nc`, `ICBC.nc` files with the preprocessor, then run `regcm` with a namelist that points at them.
+3. **Preprocessor: chain (RegCM4) or unified (RegCM5).** RegCM4 has a chain of `terrain.x`, `sst.x`, `icbc.x` to produce `DOMAIN.nc`, `SST.nc`, `ICBC.nc`. RegCM5 unifies these into a single `regcm_pp` executable. Then run `regcm` with a namelist pointing at the preprocessed files.
 4. **Domain projection is set at preprocessor time, not run time.** Change projection → re-preprocess.
 5. **For CORDEX**, follow the CORDEX experiment design (specific SST source, ICBC source, output variable list). RegCM has been a primary CORDEX participating model.
 
@@ -109,6 +111,14 @@ RegCM/
 | reference/cordex.md | CORDEX downscaling protocol |
 | reference/debugging.md | Common errors |
 
+## Critical agent gotchas (Gemini-reviewed)
+
+- **Land surface model is a compile-time choice.** Pick BATS, CLM4.5, CLM5, or Noah at `./configure` time (e.g., `--enable-clm45`). The choice dictates which `regcm.in` namelist blocks are required.
+- **NetCDF-Fortran is mandatory** in addition to NetCDF-C.
+- **Sigma vertical coordinate.** `ptop` and the sigma-level definitions in the namelist control the vertical grid; misconfiguration causes CFL stability crashes near the top of the model.
+- **`$PATH` should include `bin/`** so `regcm` and (on RegCM5) `regcm_pp` are findable.
+- **`README.namelist` is the canonical reference for `regcm.in`.** Read it before editing the namelist.
+
 ## Status
 
-Scaffold (v0.1.0-scaffold). Layout verified against the cloned tree. Operational depth being filled in.
+Scaffold (v0.1.0-scaffold). Layout verified against the cloned tree, with Gemini critique pass on 2026-05-09 to add version disambiguation (RegCM4 vs RegCM5), correct projection name, and add LSM/dependency caveats. Operational depth being filled in.
