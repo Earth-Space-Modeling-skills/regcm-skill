@@ -22,6 +22,30 @@ A guide to RegCM for regional climate downscaling. Covers the autotools build, t
 
 Scaffold. Layout and build path verified against the cloned `ICTP-ESP/RegCM` tree. Operational depth being filled in.
 
+## Acknowledgments
+
+**Gold-standard references for RegCM** (use these to cross-check anything in this skill):
+- ICTP-ESP/RegCM repository: https://github.com/ICTP-ESP/RegCM
+- ICTP-ESP/RegCM wiki and user guide: https://github.com/ICTP-ESP/RegCM/wiki
+- ICTP Earth System Physics group: https://esp.ictp.it/
+- CORDEX experiment design: https://cordex.org/
+
+This scaffold exists only because of the work of other people, and any value
+it has is borrowed from theirs.
+
+- The **ICTP Earth System Physics (ESP)** group for building and
+  maintaining [ICTP-ESP/RegCM](https://github.com/ICTP-ESP/RegCM), the
+  preprocessor chain (terrain / SST / ICBC), the `regcm.in` namelist, and
+  the user manual this skill walks new users through.
+- The **CORDEX programme** for the experiment design and protocol the
+  CORDEX-workflow section is built around.
+- **Zesen Huang** for [laps-skill](https://github.com/huangzesen/laps-skill),
+  the progressive-disclosure layout this repo borrows.
+
+Any errors, oversimplifications, or out-of-date claims in this skill are the
+skill author's responsibility, not the upstream community's. This is a
+scaffold; operational depth is being filled in iteratively.
+
 ## License
 
 MIT (skill content). RegCM itself is GPL.
